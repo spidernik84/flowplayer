@@ -124,7 +124,7 @@ void Utils::readLyrics(QString artist, QString song)
 
     if ( ( art!="" ) && ( sng!="" ) )
     {
-        const QString dir = QStandardPaths::writableLocation(QStandardPaths::CacheLocation) + "/lyrics";
+        const QString dir = QStandardPaths::writableLocation(QStandardPaths::MusicLocation) + "/lyrics";
         QString th1 = dir + "/" + art + "-" + sng + ".txt";
         QString lrc = dir + "/" + art + "-" + sng + ".lrc";
 
@@ -168,10 +168,10 @@ QString Utils::thumbnail(QString artist, QString album, QString count)
     QString art = count=="1"? artist : album;
     QString alb = album;
 
-    QString th1 = QStandardPaths::writableLocation(QStandardPaths::CacheLocation) + "/media-art/album-"+ doubleHash(art, alb) + ".jpeg";
+    QString th1 = QStandardPaths::writableLocation(QStandardPaths::MusicLocation) + "/media-art/album-"+ doubleHash(art, alb) + ".jpeg";
 
     if (!QFileInfo(th1).exists()) {
-        QString th2 = QStandardPaths::writableLocation(QStandardPaths::CacheLocation) + "/media-art/album-"+ doubleHash(alb, alb) + ".jpeg";
+        QString th2 = QStandardPaths::writableLocation(QStandardPaths::MusicLocation) + "/media-art/album-"+ doubleHash(alb, alb) + ".jpeg";
         if (QFileInfo(th2).exists())
             return th2;
     }
@@ -181,7 +181,7 @@ QString Utils::thumbnail(QString artist, QString album, QString count)
 
 QString Utils::thumbnailArtist(QString artist)
 {
-    QString th1 = QStandardPaths::writableLocation(QStandardPaths::CacheLocation) + "/artist-"+ hash(artist) + ".jpeg";
+    QString th1 = QStandardPaths::writableLocation(QStandardPaths::MusicLocation) + "/artist-"+ hash(artist) + ".jpeg";
     return th1;
 }
 
@@ -371,7 +371,7 @@ void Utils::applyLrcLibResponse(const QByteArray &body, bool isArray)
 
         // Cache the raw LRC next to the plain text so highlight works
         // on subsequent opens without refetching.
-        const QString lrcDir = QStandardPaths::writableLocation(QStandardPaths::CacheLocation) + "/lyrics";
+        const QString lrcDir = QStandardPaths::writableLocation(QStandardPaths::MusicLocation) + "/lyrics";
         QDir().mkpath(lrcDir);
         QFile f(lrcDir + "/" + cleanItem(m_lastArtist) + "-" + cleanItem(m_lastSong) + ".lrc");
         if (f.open(QIODevice::Truncate | QIODevice::Text | QIODevice::WriteOnly)) {
@@ -397,11 +397,11 @@ void Utils::applyLrcLibResponse(const QByteArray &body, bool isArray)
 void Utils::saveLyrics(QString artist, QString song, QString lyrics)
 {
     QDir d;
-    d.mkdir(QStandardPaths::writableLocation(QStandardPaths::CacheLocation) + "/lyrics");
+    d.mkdir(QStandardPaths::writableLocation(QStandardPaths::MusicLocation) + "/lyrics");
 
     QString art = cleanItem(artist);
     QString sng = cleanItem(song);
-    QString f = QStandardPaths::writableLocation(QStandardPaths::CacheLocation) + "/lyrics/"+art+"-"+sng+".txt";
+    QString f = QStandardPaths::writableLocation(QStandardPaths::MusicLocation) + "/lyrics/"+art+"-"+sng+".txt";
 
     if ( QFileInfo(f).exists() )
         QFile::remove(f);
@@ -417,11 +417,11 @@ void Utils::saveLyrics(QString artist, QString song, QString lyrics)
 void Utils::saveLyrics2(QString artist, QString song, QString lyrics)
 {
     QDir d;
-    d.mkdir(QStandardPaths::writableLocation(QStandardPaths::CacheLocation) + "/lyrics");
+    d.mkdir(QStandardPaths::writableLocation(QStandardPaths::MusicLocation) + "/lyrics");
 
     QString art = cleanItem(artist);
     QString sng = cleanItem(song);
-    QString f = QStandardPaths::writableLocation(QStandardPaths::CacheLocation) + "/lyrics/"+art+"-"+sng+".txt";
+    QString f = QStandardPaths::writableLocation(QStandardPaths::MusicLocation) + "/lyrics/"+art+"-"+sng+".txt";
 
     if ( QFileInfo(f).exists() )
         QFile::remove(f);
@@ -458,10 +458,10 @@ void Utils::Finished(int requestId, bool)
             QImage img;
             img.loadFromData(bytes);
 
-            QString th1 = QStandardPaths::writableLocation(QStandardPaths::CacheLocation) + "/media-art/album-" + doubleHash(albumArtArtist, albumArtAlbum) + ".jpeg";
-            if ( QFileInfo(QStandardPaths::writableLocation(QStandardPaths::CacheLocation) + "/media-art/preview.jpeg").exists() )
+            QString th1 = QStandardPaths::writableLocation(QStandardPaths::MusicLocation) + "/media-art/album-" + doubleHash(albumArtArtist, albumArtAlbum) + ".jpeg";
+            if ( QFileInfo(QStandardPaths::writableLocation(QStandardPaths::MusicLocation) + "/media-art/preview.jpeg").exists() )
                 removePreview();
-            img.save(QStandardPaths::writableLocation(QStandardPaths::CacheLocation) + "/media-art/preview.jpeg");
+            img.save(QStandardPaths::writableLocation(QStandardPaths::MusicLocation) + "/media-art/preview.jpeg");
             downloadedAlbumArt = th1;
             emit coverDownloaded();
         }
@@ -470,7 +470,7 @@ void Utils::Finished(int requestId, bool)
 
 void Utils::removePreview()
 {
-    QFile f(QStandardPaths::writableLocation(QStandardPaths::CacheLocation) + "/media-art/preview.jpeg");
+    QFile f(QStandardPaths::writableLocation(QStandardPaths::MusicLocation) + "/media-art/preview.jpeg");
     f.remove();
 }
 
@@ -667,12 +667,12 @@ QString Utils::reemplazar2(QString data)
 void Utils::createAlbumArt(QString imagepath)
 {
     removeAlbumArt();
-    QFile::link(imagepath, QStandardPaths::writableLocation(QStandardPaths::CacheLocation) + "/currentAlbumArt.jpeg");
+    QFile::link(imagepath, QStandardPaths::writableLocation(QStandardPaths::MusicLocation) + "/currentAlbumArt.jpeg");
 }
 
 void Utils::removeAlbumArt()
 {
-    QFile::remove(QStandardPaths::writableLocation(QStandardPaths::CacheLocation) + "/currentAlbumArt.jpeg");
+    QFile::remove(QStandardPaths::writableLocation(QStandardPaths::MusicLocation) + "/currentAlbumArt.jpeg");
 }
 
 void Utils::getFolders()

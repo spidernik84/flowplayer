@@ -328,7 +328,7 @@ void DataReader::readFile(QString file)
             // "User-downloaded" happens later from the UI, and only if we don't leave
             // anything in the cache slot here.
             if (m_artist != "" && m_album != "") {
-                const QString cacheDir = QStandardPaths::writableLocation(QStandardPaths::CacheLocation);
+                const QString cacheDir = QStandardPaths::writableLocation(QStandardPaths::MusicLocation);
                 const QString dest = cacheDir + "/media-art/album-" + doubleHash(m_artist, m_album) + ".jpeg";
 
                 // Only populate the slot on first sight; leave existing (possibly

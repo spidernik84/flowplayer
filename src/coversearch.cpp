@@ -46,7 +46,7 @@ CoverSearch::CoverSearchPrivate::CoverSearchPrivate(CoverSearch * parent) : q(pa
 
     // Ensure that download destination exists.
     QDir d;
-    d.mkpath(QStandardPaths::writableLocation(QStandardPaths::CacheLocation));
+    d.mkpath(QStandardPaths::writableLocation(QStandardPaths::MusicLocation) + '/media-art');
 }
 
 CoverSearch::CoverSearchPrivate::~CoverSearchPrivate()
@@ -321,7 +321,7 @@ void CoverSearch::downloaded(QNetworkReply *respuesta)
     else if ( d->searchTry == 3 )
     {
         QImage image = QImage::fromData(reply->readAll());
-        QString path = QStandardPaths::writableLocation(QStandardPaths::CacheLocation) + "/" + hash(d->foundedCovers.at(0)) + ".jpeg";
+        QString path = QStandardPaths::writableLocation(QStandardPaths::MusicLocation) + "/media-art/" + hash(d->foundedCovers.at(0)) + ".jpeg";
         image.save(path, "JPEG");
         d->items.at(d->curDown)->art = path;
         emit(d->q->dataChanged(d->q->index(d->curDown) , d->q->index(d->curDown)));
@@ -378,7 +378,7 @@ void CoverSearch::paintImg(QString image, int index)
 
 void CoverSearch::saveImage(QString artist, QString album, QString imagepath)
 {
-    QString th2 = QStandardPaths::writableLocation(QStandardPaths::CacheLocation) + "/media-art/album-"+ doubleHash(artist, album) + ".jpeg";
+    QString th2 = QStandardPaths::writableLocation(QStandardPaths::MusicLocation) + "/media-art/album-"+ doubleHash(artist, album) + ".jpeg";
 
     QImage image(imagepath);
     image.save(th2, "JPEG");
@@ -388,7 +388,7 @@ void CoverSearch::saveImage(QString artist, QString album, QString imagepath)
 
 void CoverSearch::saveArtistImage(QString artist, QString imagepath)
 {
-    QString th2 = QStandardPaths::writableLocation(QStandardPaths::CacheLocation) + "/artist-" + hash(artist) + ".jpeg";
+    QString th2 = QStandardPaths::writableLocation(QStandardPaths::MusicLocation) + "/media-art/artist-" + hash(artist) + ".jpeg";
 
     QImage image(imagepath);
     image.save(th2, "JPEG");

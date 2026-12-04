@@ -62,6 +62,6 @@ void Thread::processImage(QString filename, QString destname, int size)
     {
         result = img;
     }
-    result.save(QStandardPaths::writableLocation(QStandardPaths::CacheLocation) + "/" + QString::number(size) + "/album-"+ destname + ".jpeg", "JPEG");
+    result.save(QStandardPaths::writableLocation(QStandardPaths::MusicLocation) + "/" + QString::number(size) + "/album-"+ destname + ".jpeg", "JPEG");
 
 }
